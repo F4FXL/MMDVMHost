@@ -379,8 +379,8 @@ bool CDStarControl::writeModem(unsigned char *data, unsigned int len)
 				unsigned char type = m_rfLookBackSlowData.getType(true);
 				// as per specs chapter 6.1.3, this could be any value bewtween 0x81 and 0x9C as one fast data block can only contain 28 bytes 0x80 + 28d = 0x9C 
 				if ((type & DSTAR_SLOW_DATA_TYPE_FASTDATA_MASK) == DSTAR_SLOW_DATA_TYPE_FASTDATA && type >= 0x81U && type <= 0x9CU){
-					LogMessage("D-Star, starting fast data mode (RF)");
-					m_rfState = RPT_RF_STATE::DATA;
+					// LogMessage("D-Star, starting fast data mode (RF)");
+					// m_rfState = RPT_RF_STATE::DATA;
 				}
 			}
 
@@ -415,8 +415,8 @@ bool CDStarControl::writeModem(unsigned char *data, unsigned int len)
 			unsigned char type = m_rfSlowData.getType(true);
 			//as per specs, this could be any value bewtween 0x80 and 0x9C
 			if ((type & DSTAR_SLOW_DATA_TYPE_FASTDATA_MASK) == DSTAR_SLOW_DATA_TYPE_FASTDATA && type >= 0x81U && type <= 0x9CU){
-				LogMessage("D-Star, starting fast data mode (RF)");
-				m_rfState = RPT_RF_STATE::DATA;
+				// LogMessage("D-Star, starting fast data mode (RF)");
+				// m_rfState = RPT_RF_STATE::DATA;
 			}
 		}
 
